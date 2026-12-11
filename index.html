@@ -4,341 +4,816 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shani Kumar | Portfolio</title>
+    <meta name="theme-color" content="#050914">
+    <title>Shani Kumar | CSE Student & Developer</title>
     <style>
+        :root {
+            --bg: #050914;
+            --panel: #0b1424;
+            --panel2: #0e1c30;
+            --text: #eaf5ff;
+            --muted: #9db1c7;
+            --blue: #00bfff;
+            --blue2: #4c8dff;
+            --line: rgba(0, 191, 255, .22);
+            --shadow: 0 0 28px rgba(0, 191, 255, .12)
+        }
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
-            scroll-behavior: smooth;
+            scroll-behavior: smooth
         }
 
         body {
-            font-family: Arial, sans-serif;
+            margin: 0;
+            background: radial-gradient(circle at 15% 10%, #0b2340 0, transparent 28%), radial-gradient(circle at 85% 35%, #101b3c 0, transparent 25%), var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden
+        }
+
+        body.light {
+            --bg: #eef6ff;
+            --panel: #fff;
+            --panel2: #e4f1ff;
+            --text: #10243b;
+            --muted: #52677e;
+            --line: rgba(0, 125, 190, .25);
+            background: linear-gradient(135deg, #eef6ff, #dcecff)
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
             background: #050914;
-            color: white;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            transition: opacity .6s, visibility .6s
+        }
+
+        #loader.hide {
+            opacity: 0;
+            visibility: hidden
+        }
+
+        .loader-inner {
+            text-align: center;
+            color: #fff;
+            letter-spacing: 4px
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid #18334a;
+            border-top-color: var(--blue);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            animation: spin 1s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .45;
+                transform: scale(1.03)
+            }
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-9px)
+            }
+        }
+
+        @keyframes glow {
+            50% {
+                box-shadow: 0 0 28px rgba(0, 191, 255, .5)
+            }
+        }
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--blue);
+            opacity: .5;
+            animation: float 5s ease-in-out infinite
         }
 
         header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            background: #080f20;
             position: sticky;
             top: 0;
-            z-index: 10;
-            border-bottom: 1px solid #12365b;
+            z-index: 50;
+            background: rgba(5, 9, 20, .88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
         }
 
-        .logo {
-            color: #00bfff;
-            font-size: 25px;
-            font-weight: bold;
+        body.light header {
+            background: rgba(255, 255, 255, .88)
+        }
+
+        .nav {
+            max-width: 1120px;
+            margin: auto;
+            padding: 13px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text)
+        }
+
+        .brand span {
+            color: var(--blue)
+        }
+
+        nav {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center
         }
 
         nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            font-size: 14px;
+            font-size: 13px;
+            color: var(--muted)
         }
 
         nav a:hover {
-            color: #00bfff;
+            color: var(--blue)
         }
 
-        section {
-            padding: 75px 8%;
-        }
-
-        .home {
-            min-height: 85vh;
+        .controls {
             display: flex;
+            gap: 8px
+        }
+
+        .icon-btn,
+        .btn {
+            border: 1px solid var(--line);
+            background: var(--panel);
+            color: var(--text);
+            padding: 9px 13px;
+            border-radius: 10px;
+            cursor: pointer
+        }
+
+        .icon-btn:hover,
+        .btn:hover {
+            border-color: var(--blue);
+            box-shadow: var(--shadow)
+        }
+
+        main {
+            max-width: 1120px;
+            margin: auto;
+            padding: 0 22px
+        }
+
+        .hero {
+            min-height: 86vh;
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
             align-items: center;
-            justify-content: space-between;
             gap: 35px;
+            padding: 65px 0
         }
 
-        .home h1 {
-            font-size: clamp(35px, 6vw, 55px);
-            margin: 12px 0;
-        }
-
-        .blue {
-            color: #00bfff;
-        }
-
-        .home p {
-            color: #b9c7d9;
-            line-height: 1.8;
-            max-width: 550px;
-        }
-
-        .tag {
-            color: #00bfff;
+        .eyebrow {
+            color: var(--blue);
+            font-weight: 700;
             letter-spacing: 3px;
+            font-size: 12px
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 7vw, 70px);
+            line-height: 1.05;
+            margin: 12px 0
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+            text-shadow: 0 0 25px rgba(0, 191, 255, .3)
+        }
+
+        .hero h2 {
+            font-size: clamp(18px, 3vw, 25px);
+            font-weight: 500;
+            color: var(--muted);
+            margin: 0 0 12px
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 620px
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px
+        }
+
+        .primary {
+            background: linear-gradient(120deg, #007bb8, #225dce);
+            color: #fff;
+            border: 0;
+            font-weight: 700
+        }
+
+        .photo-wrap {
+            justify-self: center;
+            position: relative;
+            width: min(290px, 70vw);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            padding: 8px;
+            background: linear-gradient(135deg, var(--blue), #354bff);
+            box-shadow: 0 0 45px rgba(0, 191, 255, .28);
+            animation: glow 4s infinite
         }
 
         .photo {
-            width: 260px;
-            height: 260px;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
-            border: 4px solid #00bfff;
-            box-shadow: 0 0 35px #0077ff;
             object-fit: cover;
+            border: 5px solid var(--bg);
+            background: var(--panel)
         }
 
-        .btn {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 12px 25px;
-            background: #00bfff;
-            color: #03101e;
-            text-decoration: none;
-            border-radius: 7px;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
+        .clock {
+            display: inline-flex;
+            gap: 12px;
+            align-items: center;
+            border: 1px solid var(--line);
+            padding: 8px 13px;
+            border-radius: 30px;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 18px
         }
 
-        .btn:hover {
-            background: white;
-            box-shadow: 0 0 20px #00bfff;
+        section {
+            padding: 62px 0;
+            scroll-margin-top: 75px
         }
 
-        h2 {
+        .section-title {
             text-align: center;
-            font-size: 32px;
-            margin-bottom: 35px;
+            margin-bottom: 30px
         }
 
-        .about {
-            background: #091326;
-            text-align: center;
+        .section-title small {
+            color: var(--blue);
+            letter-spacing: 3px;
+            font-weight: 700
         }
 
-        .about p {
-            max-width: 750px;
-            margin: auto;
-            line-height: 1.9;
-            color: #c1cddd;
+        .section-title h2 {
+            font-size: 30px;
+            margin: 5px
         }
 
-        .info {
+        .section-title p {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
         }
 
         .card {
-            background: #0c1930;
-            border: 1px solid #123d67;
-            border-radius: 12px;
-            padding: 25px;
-            text-align: center;
-            transition: 0.3s;
+            background: linear-gradient(145deg, var(--panel), var(--panel2));
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: .25s
         }
 
         .card:hover {
-            transform: translateY(-7px);
-            border-color: #00bfff;
-            box-shadow: 0 0 18px #0066aa;
+            transform: translateY(-5px);
+            border-color: var(--blue)
         }
 
         .card h3 {
-            color: #00bfff;
-            margin-bottom: 12px;
+            margin: 0 0 8px
         }
 
-        .card p {
-            color: #c1cddd;
-            line-height: 1.7;
+        .card p,
+        .muted {
+            color: var(--muted);
+            margin: 0
         }
 
-        .skills {
-            background: #091326;
+        .timeline {
+            max-width: 760px;
+            margin: auto;
+            border-left: 2px solid var(--blue);
+            padding-left: 25px
+        }
+
+        .step {
+            position: relative;
+            margin: 0 0 23px
+        }
+
+        .step:before {
+            content: "";
+            position: absolute;
+            left: -33px;
+            top: 5px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 15px var(--blue)
         }
 
         .skill {
-            margin: 20px auto;
-            max-width: 650px;
+            margin: 16px 0
         }
 
-        .skill p {
-            margin-bottom: 8px;
+        .skill-head {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 14px
         }
 
         .bar {
-            height: 10px;
-            background: #1a2a42;
-            border-radius: 10px;
+            height: 9px;
+            background: var(--panel2);
+            border-radius: 20px;
             overflow: hidden;
+            margin-top: 7px
         }
 
-        .fill {
+        .bar i {
+            display: block;
             height: 100%;
-            background: #00bfff;
+            width: var(--w);
+            background: linear-gradient(90deg, #007bb8, var(--blue));
+            border-radius: 20px
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .tag {
+            font-size: 12px;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            padding: 5px 10px;
+            color: var(--blue)
+        }
+
+        .stat {
+            text-align: center
+        }
+
+        .stat strong {
+            font-size: 30px;
+            color: var(--blue);
+            display: block
+        }
+
+        .stat span {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 12px;
+            font-weight: bold
+        }
+
+        .playground textarea {
+            width: 100%;
+            min-height: 125px;
+            background: #06101d;
+            color: #b8efff;
+            border: 1px solid var(--line);
             border-radius: 10px;
+            padding: 12px;
+            font: 13px monospace
         }
 
-        .contact {
-            text-align: center;
-            background: #091326;
+        .preview {
+            width: 100%;
+            height: 155px;
+            background: white;
+            border: 0;
+            border-radius: 10px;
+            margin-top: 10px
         }
 
-        .contact p {
-            color: #c1cddd;
-            line-height: 2;
+        .faq details {
+            border-bottom: 1px solid var(--line);
+            padding: 13px 0
+        }
+
+        .faq summary {
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        .faq details p {
+            color: var(--muted)
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 18px
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            margin: 7px 0;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: var(--panel);
+            color: var(--text);
+            font: inherit
+        }
+
+        .contact-form textarea {
+            min-height: 110px;
+            resize: vertical
         }
 
         footer {
             text-align: center;
-            padding: 25px;
-            background: #030710;
-            color: #8ba4bd;
+            padding: 28px;
+            color: var(--muted);
+            border-top: 1px solid var(--line)
         }
 
-        @media(max-width: 700px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
+        #topBtn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 40;
+            display: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            background: #007bb8;
+            color: white;
+            border: 0;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow)
+        }
+
+        #cursor {
+            position: fixed;
+            width: 13px;
+            height: 13px;
+            border: 2px solid var(--blue);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            transform: translate(-50%, -50%);
+            display: none
+        }
+
+        @media(pointer:fine) {
+            #cursor {
+                display: block
+            }
+        }
+
+        @media(max-width:800px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 50px 0
+            }
+
+            .hero p {
+                margin: auto
+            }
+
+            .hero-actions,
+            .clock {
+                justify-content: center
+            }
+
+            .photo-wrap {
+                grid-row: 1
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+
+            .nav {
+                flex-wrap: wrap
             }
 
             nav {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 12px;
+                order: 3;
+                width: 100%
+            }
+        }
+
+        @media(max-width:520px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            main {
+                padding: 0 16px
+            }
+
+            .nav {
+                padding: 12px 16px
+            }
+
+            .hero {
+                min-height: auto
+            }
+
+            .photo-wrap {
+                width: 210px
+            }
+
+            nav {
+                gap: 10px
             }
 
             nav a {
-                margin: 0;
-            }
-
-            .home {
-                flex-direction: column-reverse;
-                text-align: center;
-                justify-content: center;
-            }
-
-            .photo {
-                width: 200px;
-                height: 200px;
+                font-size: 12px
             }
         }
     </style>
 </head>
 
 <body>
+    <div id="loader">
+        <div class="loader-inner">
+            <div class="spinner"></div>SHANI PORTFOLIO
+        </div>
+    </div>
+    <div id="particles"></div>
+    <div id="cursor"></div>
     <header>
-        <div class="logo">SHANI.</div>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
+        <div class="nav"><a class="brand" href="#home">SHANI<span>.</span></a>
+            <nav><a href="#about">About</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a
+                    href="#projects">Projects</a><a href="#playground">Playground</a><a href="#contact">Contact</a>
+            </nav>
+            <div class="controls"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☀/☾</button></div>
+        </div>
     </header>
-    <section class="home" id="home">
-        <div>
-            <span class="tag">HELLO, I'M</span>
-            <h1>SHANI <span class="blue">KUMAR</span></h1>
-            <h3 class="blue">CSE Student | Future Developer</h3>
-            <p>
-                Turning Ideas into Reality with Code.
-                I am passionate about programming,
-                technology and creating amazing projects.
-            </p>
-            <a href="#about" class="btn">Explore My Portfolio</a>
-        </div>
-        <img src="profile.jpg" alt="Shani Kumar Profile Photo" class="photo">
-    </section>
-    <section class="about" id="about">
-        <h2>About <span class="blue">Me</span></h2>
-        <p>
-            Hello! My name is Shani Kumar.
-            I am a Computer Science Engineering student.
-            I am learning programming and web development.
-            My goal is to become a skilled software developer
-            and create useful technology projects.
-        </p>
-    </section>
-    <section id="education">
-        <h2>My <span class="blue">Education</span></h2>
-        <div class="info">
-            <div class="card">
-                <h3>High School</h3>
-                <p>Class 10th</p>
+    <main>
+        <section class="hero" id="home">
+            <div>
+                <div class="eyebrow">WELCOME TO MY DIGITAL SPACE</div>
+                <h1>Hi, I'm <span>Shani Kumar</span></h1>
+                <h2><span id="typed">CSE Student</span></h2>
+                <p>Turning Ideas into Reality with Code. I am learning programming and web development, one project at a
+                    time.</p>
+                <div class="hero-actions"><a class="btn primary" href="#projects">Explore Projects</a><a class="btn"
+                        href="Shani_Kumar_CV.pdf" download>Download CV ↓</a></div>
+                <div class="clock">◷ <span id="clock">Loading time...</span> · <span id="date"></span></div>
+            </div>
+            <div class="photo-wrap"><img class="photo" src="profile.jpg" alt="Shani Kumar profile photo"
+                    onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=&quot;color:white;text-align:center;padding:110px 15px&quot;>Add profile.jpg</div>'">
+            </div>
+        </section>
+        <section id="about">
+            <div class="section-title"><small>WHO I AM</small>
+                <h2>About Me</h2>
+                <p>A student building skills for tomorrow.</p>
             </div>
             <div class="card">
-                <h3>Intermediate</h3>
-                <p>Class 12th - Mathematics</p>
+                <p class="muted">I am Shani Kumar, a Computer Science Engineering (CSE) lateral-entry Polytechnic
+                    student. I enjoy learning how websites and programs work. My current focus is strengthening my
+                    basics and creating useful projects.</p>
             </div>
-            <div class="card">
-                <h3>Polytechnic</h3>
-                <p>Computer Science Engineering (CSE)</p>
+        </section>
+        <section id="journey">
+            <div class="section-title"><small>MY STORY</small>
+                <h2>My Coding Journey</h2>
+                <p>Learning step by step.</p>
             </div>
-        </div>
-    </section>
-    <section class="skills" id="skills">
-        <h2>My <span class="blue">Skills</span></h2>
-        <div class="skill">
-            <p>HTML - Learning</p>
-            <div class="bar">
-                <div class="fill" style="width:60%"></div>
+            <div class="timeline">
+                <div class="step">
+                    <h3>High School</h3>
+                    <p class="muted">Class 10 — Completed.</p>
+                </div>
+                <div class="step">
+                    <h3>Intermediate (PCM)</h3>
+                    <p class="muted">Class 12 — Passed.</p>
+                </div>
+                <div class="step">
+                    <h3>Polytechnic — CSE</h3>
+                    <p class="muted">Lateral Entry — Currently studying.</p>
+                </div>
+                <div class="step">
+                    <h3>Learning & Building</h3>
+                    <p class="muted">Practising C, Python and web development through small projects.</p>
+                </div>
             </div>
-        </div>
-        <div class="skill">
-            <p>CSS - Learning</p>
-            <div class="bar">
-                <div class="fill" style="width:40%"></div>
+        </section>
+        <section id="skills">
+            <div class="section-title"><small>WHAT I AM LEARNING</small>
+                <h2>Technical Skills</h2>
+                <p>Skill levels are learning stages, not formal test scores.</p>
             </div>
-        </div>
-        <div class="skill">
-            <p>Python - Learning</p>
-            <div class="bar">
-                <div class="fill" style="width:30%"></div>
+            <div class="grid">
+                <div class="card">
+                    <h3>Programming</h3>
+                    <div class="skill">
+                        <div class="skill-head"><span>C</span><span>Learning</span></div>
+                        <div class="bar"><i style="--w:35%"></i></div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-head"><span>Python</span><span>Learning</span></div>
+                        <div class="bar"><i style="--w:30%"></i></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Web Development</h3>
+                    <div class="skill">
+                        <div class="skill-head"><span>HTML</span><span>Learning</span></div>
+                        <div class="bar"><i style="--w:55%"></i></div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-head"><span>CSS</span><span>Learning</span></div>
+                        <div class="bar"><i style="--w:35%"></i></div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-head"><span>JavaScript</span><span>Learning</span></div>
+                        <div class="bar"><i style="--w:20%"></i></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Currently Exploring</h3>
+                    <div class="tags"><span class="tag">GitHub</span><span class="tag">VS Code</span><span
+                            class="tag">Problem Solving</span><span class="tag">DBMS</span><span class="tag">Computer
+                            Networks</span></div>
+                </div>
             </div>
-        </div>
-        <div class="skill">
-            <p>C Programming - Learning</p>
-            <div class="bar">
-                <div class="fill" style="width:35%"></div>
+        </section>
+        <section id="stats">
+            <div class="section-title"><small>AT A GLANCE</small>
+                <h2>My Statistics</h2>
+                <p>A snapshot of my learning journey.</p>
             </div>
-        </div>
-    </section>
-    <section id="projects">
-        <h2>My <span class="blue">Projects</span></h2>
-        <div class="info">
-            <div class="card">
-                <h3>Student Management</h3>
-                <p>A website to manage student records.</p>
+            <div class="grid">
+                <div class="card stat"><strong>02</strong><span>Practice Projects</span></div>
+                <div class="card stat"><strong>05</strong><span>Technologies Learning</span></div>
+                <div class="card stat"><strong>01</strong><span>Portfolio Published</span></div>
             </div>
-            <div class="card">
-                <h3>Portfolio Website</h3>
-                <p>My personal developer portfolio.</p>
+        </section>
+        <section id="projects">
+            <div class="section-title"><small>WHAT I'VE BUILT</small>
+                <h2>My Projects</h2>
+                <p>Small steps, real practice.</p>
             </div>
-            <div class="card">
-                <h3>Python Projects</h3>
-                <p>My programming practice projects.</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>Personal Portfolio Website</h3>
+                    <p class="muted">A responsive website to introduce myself, share skills and display projects.</p>
+                    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span></div><a class="project-link"
+                        href="https://github.com/shanikumar123123" target="_blank" rel="noopener">View on GitHub ↗</a>
+                </div>
+                <div class="card">
+                    <h3>Student Management Project</h3>
+                    <p class="muted">A practice project for displaying and managing student details.</p>
+                    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span></div><a class="project-link"
+                        href="https://github.com/shanikumar123123" target="_blank" rel="noopener">Explore GitHub ↗</a>
+                </div>
+                <div class="card">
+                    <h3>More Coming Soon</h3>
+                    <p class="muted">I am learning new concepts and will add more projects as I build them.</p><span
+                        class="tag">In Progress</span>
+                </div>
             </div>
-        </div>
-    </section>
-    <section class="contact" id="contact">
-        <h2>Contact <span class="blue">Me</span></h2>
-        <p>Thank you for visiting my portfolio!</p>
-        <p>Email: mayadevi90481@gmail.com</p>
-        <p>Github: <a href="https://github.com/shanikumar123123"
-                       target="_blank">Visit My Github Profile</a></p>
-        <a href="#home" class="btn">Back to Top ↑</a>
-    </section>
-    <footer>
-        <p>© 2026 Shani Kumar | All Rights Reserved</p>
-        <p>Made with ❤️ and Code</p>
-    </footer>
+        </section>
+        <section id="playground">
+            <div class="section-title"><small>TRY IT</small>
+                <h2>Mini Coding Playground</h2>
+                <p>Try changing the sample HTML and see the preview.</p>
+            </div>
+            <div class="card playground"><textarea id="codeInput" spellcheck="false">&lt;h2 style="color:#008fc7"&gt;Hello, World!&lt;/h2&gt;
+&lt;p&gt;I am learning web development.&lt;/p&gt;</textarea><button class="btn primary" id="runCode">Run
+                    Preview</button><iframe class="preview" id="preview" title="HTML code preview" sandbox=""></iframe>
+                <p class="muted" style="font-size:12px;margin-top:8px">Safe preview: scripts are disabled.</p>
+            </div>
+        </section>
+        <section id="faq">
+            <div class="section-title"><small>QUICK INFO</small>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="card faq">
+                <details>
+                    <summary>Who is Shani Kumar?</summary>
+                    <p>I am a CSE Polytechnic student learning programming and web development.</p>
+                </details>
+                <details>
+                    <summary>Which technologies are you learning?</summary>
+                    <p>C, Python, HTML, CSS and JavaScript.</p>
+                </details>
+                <details>
+                    <summary>How can I see your work?</summary>
+                    <p>Visit the Projects section and my GitHub profile.</p>
+                </details>
+            </div>
+        </section>
+        <section id="contact">
+            <div class="section-title"><small>LET'S CONNECT</small>
+                <h2>Contact Me</h2>
+                <p>For learning, collaboration and project discussions.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="card">
+                    <h3>Connect with me</h3>
+                    <p class="muted">GitHub: <a href="https://github.com/shanikumar123123" target="_blank"
+                            rel="noopener">Visit My GitHub Profile ↗</a></p>
+                    <p class="muted" style="margin-top:10px">mayadevi90481@gmail.com</p>
+                    <p class="muted" style="margin-top:10px">LinkedIn: Add your profile link when ready</p>
+                </div>
+                <form class="card contact-form" id="contactForm">
+                    <h3>Send a Message</h3><input id="senderName" placeholder="Your name" required><input
+                        id="senderEmail" type="email" placeholder="Your email" required><textarea id="senderMessage"
+                        placeholder="Your message" required></textarea><button class="btn primary" type="submit">Open
+                        Email App</button>
+                    <p class="muted" style="font-size:12px">This opens your email app; it does not send automatically.
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>© <span id="year"></span> Shani Kumar · Built with HTML, CSS & JavaScript</footer><button id="topBtn"
+        aria-label="Back to top">↑</button>
+    <script>
+        window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('hide'), 650));
+        const words = ['CSE Student', 'Future Developer', 'Programmer in Progress', 'Web Development Learner']; let wi = 0, ci = 0, del = false;
+        function type() { const el = document.getElementById('typed'), w = words[wi]; el.textContent = w.slice(0, ci); if (!del && ci < w.length) ci++; else if (del && ci > 0) ci--; else if (!del) { del = true; setTimeout(type, 900); return } else { del = false; wi = (wi + 1) % words.length } setTimeout(type, del ? 55 : 100) } type();
+        function updateClock() { const n = new Date(); document.getElementById('clock').textContent = n.toLocaleTimeString(); document.getElementById('date').textContent = n.toLocaleDateString() } updateClock(); setInterval(updateClock, 1000); document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById('themeBtn').addEventListener('click', () => document.body.classList.toggle('light'));
+        const p = document.getElementById('particles'); for (let i = 0; i < 38; i++) { const s = document.createElement('i'); s.className = 'particle'; s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%'; s.style.animationDelay = (Math.random() * 5) + 's'; s.style.opacity = (.15 + Math.random() * .45); p.appendChild(s) }
+        const cur = document.getElementById('cursor'); document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px' });
+        const topBtn = document.getElementById('topBtn'); window.addEventListener('scroll', () => topBtn.style.display = window.scrollY > 350 ? 'block' : 'none'); topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('runCode').onclick = () => { document.getElementById('preview').srcdoc = document.getElementById('codeInput').value };
+        document.getElementById('preview').srcdoc = document.getElementById('codeInput').value;
+        document.getElementById('contactForm').addEventListener('submit', e => { e.preventDefault(); const name = document.getElementById('senderName').value, email = document.getElementById('senderEmail').value, msg = document.getElementById('senderMessage').value; const subject = encodeURIComponent('Portfolio message from ' + name); const body = encodeURIComponent(msg + '\n\nFrom: ' + name + '\nEmail: ' + email); window.location.href = 'mailto:YOUR_EMAIL@example.com?subject=' + subject + '&body=' + body });
+    </script>
 </body>
 
 </html>
